@@ -1,30 +1,17 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
-import 'package:recipe_app/main.dart';
+import 'package:recipe_app/models/meal_category.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const RecipeApp());
+  test('Ги чита податоците за категорија од API', () {
+    final category = MealCategory.fromJson({
+      'idCategory': '3',
+      'strCategory': 'Dessert',
+      'strCategoryThumb': 'https://example.com/dessert.png',
+      'strCategoryDescription': 'Sweet recipes',
+    });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(category.id, '3');
+    expect(category.name, 'Dessert');
+    expect(category.description, 'Sweet recipes');
   });
 }
